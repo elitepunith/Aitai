@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aitai</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="login-view">
+        <div class="blob blob-a"></div>
+        <div class="blob blob-b"></div>
+
+        <div class="auth-card">
+            <div class="mark">A</div>
+            <h1 class="wordmark">Aitai</h1>
+            <p class="tagline">close, quietly.</p>
+
+            <div class="field">
+                <input type="text" id="login-user" placeholder="User ID" autocomplete="off" onkeydown="handleKey(event, 'login')">
+            </div>
+            <div class="field">
+                <input type="password" id="login-pass" placeholder="Password" onkeydown="handleKey(event, 'login')">
+            </div>
+
+            <button id="login-btn" onclick="doLogin()">
+                <span>Sign in</span>
+                <span class="material-icons-round">arrow_forward</span>
+            </button>
+            <div id="login-error"></div>
+            <p class="auth-note">Access is issued by your admin — no self sign-up.</p>
+        </div>
+    </div>
+
+    <div id="app-view" class="hidden">
+        <aside class="sidebar" id="sidebar-panel">
+            <div class="sidebar-head">
+                <div class="brand">
+                    <span class="brand-mark">A</span>
+                    <span class="brand-word">Aitai</span>
+                </div>
+                <div class="head-actions">
+                    <span id="admin-badge" class="hidden">Admin</span>
+                    <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
+                        <span class="material-icons-round">palette</span>
+                    </button>
+                    <button class="icon-btn" onclick="logout()" title="Log out">
+                        <span class="material-icons-round">logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button onclick="showSection('chats')" class="tab active-tab" id="tab-chats">Chats</button>
+                <button onclick="showSection('admin')" class="tab hidden" id="admin-tab-btn">Admin</button>
+            </div>
+
+            <div class="search-wrap">
+                <span class="material-icons-round">search</span>
+                <input type="text" id="chat-search" placeholder="Search chats" oninput="filterChats(this.value)">
+            </div>
+
+            <div id="chat-list" class="list-area"></div>
+        </aside>
+
+        <main class="chat-area" id="chat-panel">
+            <header id="chat-header">
+                <button class="icon-btn back-btn mobile-only" onclick="closeChat()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <div class="avatar" id="chat-avatar"></div>
+                <div class="header-info">
+                    <h3 id="chat-title">Select a chat</h3>
+                    <span id="chat-status"></span>
+                </div>
+                <button class="icon-btn mobile-only" onclick="renameContact()" style="transform: scale(0.8); margin-left: auto;" title="Edit Contact Name">
+                    <span class="material-icons-round">edit</span>
+                </button>
+            </header>
+
+            <div id="messages">
+                <div class="placeholder">
+                    <span class="material-icons-round">local_florist</span>
+                    <p>Pick someone to talk to</p>
+                </div>
+            </div>
+
+            <footer>
+                <input type="file" id="media-input" accept="image/*,video/*" hidden>
+                <button class="icon-btn attach-btn" title="Attach" onclick="document.getElementById('media-input').click()">
+                    <span class="material-icons-round">add_circle</span>
+                </button>
+                <button class="icon-btn view-once-toggle" id="vo-btn" onclick="toggleViewOnce()" title="View Once">
+                    <span class="material-icons-round">visibility_off</span>
+                </button>
+                <input type="text" id="msg-input" placeholder="Message..." onkeydown="handleKey(event, 'chat')" autocomplete="off">
+                <button class="send-btn" onclick="sendMsg()">
+                    <span class="material-icons-round">north</span>
+                </button>
+            </footer>
+        </main>
+    </div>
+
+    <!-- View Once Modal -->
+    <div id="vo-modal" class="modal hidden" onclick="closeModal()">
+        <img id="modal-img" src="" alt="View Once Media">
+        <p>Tap anywhere to close and burn</p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
